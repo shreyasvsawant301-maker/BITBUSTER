@@ -1,0 +1,360 @@
+:root {
+    --primary-color: #4CAF50; /* Green */
+    --secondary-color: #f4f4f4; /* Light Grey */
+    --dark-green: #388E3C;
+    --background-color: #e9f5e9;
+    --card-bg: #ffffff;
+    --text-color: #333;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    --border-radius: 15px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+/* General Layout */
+.page {
+    display: none;
+    padding: 2rem;
+    min-height: 100vh;
+}
+
+.page.active {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    gap: 20px;
+    padding: 0;
+    justify-content: start;
+    align-items: start;
+}
+
+.dashboard.page.active {
+    display: grid;
+}
+
+/* Sidebar */
+.sidebar {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 2rem 1rem;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+}
+
+.sidebar .logo {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.sidebar nav {
+    flex-grow: 1;
+}
+
+.sidebar .nav-item {
+    display: flex;
+    align-items: center;
+    padding: 1rem;
+    color: white;
+    text-decoration: none;
+    border-radius: var(--border-radius);
+    margin-bottom: 0.5rem;
+    transition: background-color 0.3s ease;
+}
+
+.sidebar .nav-item i {
+    margin-right: 10px;
+}
+
+.sidebar .nav-item:hover, .sidebar .nav-item.active {
+    background-color: var(--dark-green);
+}
+
+.logout-btn {
+    background: none;
+    border: 1px solid white;
+    color: white;
+    padding: 0.75rem;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.logout-btn:hover {
+    background-color: white;
+    color: var(--primary-color);
+}
+
+/* Main Content */
+.main-content {
+    padding: 2rem;
+    width: 100%;
+}
+
+.main-content header {
+    margin-bottom: 2rem;
+}
+
+.content-section {
+    display: none;
+}
+
+.content-section.active {
+    display: block;
+}
+
+/* Cards & Layouts */
+.card {
+    background-color: var(--card-bg);
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 1.5rem;
+}
+
+.landing-card {
+    text-align: center;
+    padding: 4rem;
+}
+
+.login-card {
+    width: 350px;
+    text-align: center;
+}
+
+.card h1, .card h2, .card h3 {
+    margin-bottom: 1rem;
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.menu-card {
+    text-align: center;
+    overflow: hidden;
+    position: relative;
+}
+
+.menu-card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: var(--border-radius) var(--border-radius) 0 0;
+}
+
+.menu-card .meal-info {
+    padding: 1rem;
+}
+
+.menu-card .meal-category {
+    font-weight: bold;
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+.menu-card .meal-actions {
+    display: flex;
+    justify-content: space-around;
+    padding-top: 1rem;
+    border-top: 1px solid #eee;
+}
+
+.report-card {
+    text-align: center;
+}
+
+.report-card canvas {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Buttons & Forms */
+.btn {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.primary-btn {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.secondary-btn {
+    background-color: var(--secondary-color);
+    color: var(--text-color);
+}
+
+.login-options, .register-options {
+    margin-top: 2rem;
+}
+
+.login-options .btn {
+    margin: 0 0.5rem;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+input, textarea, select {
+    padding: 0.75rem;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+input[type="radio"] {
+    margin-right: 0.5rem;
+}
+
+.back-link {
+    margin-top: 1rem;
+    cursor: pointer;
+    color: #666;
+}
+
+/* Alerts & Status Messages */
+.alert {
+    padding: 1rem;
+    border-radius: 8px;
+    margin-top: 1rem;
+    text-align: center;
+}
+
+.alert.success {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.alert.error {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+.feedback-status {
+    margin-top: 1rem;
+}
+
+.qr-status {
+    margin-top: 1rem;
+}
+
+.feedback-item {
+    padding: 1rem;
+    border-bottom: 1px solid #eee;
+}
+
+.feedback-item:last-child {
+    border-bottom: none;
+}
+
+.sentiment.positive { color: var(--primary-color); }
+.sentiment.neutral { color: #FFA500; }
+.sentiment.negative { color: #D32F2F; }
+
+/* New Styles for Registration and Menu Upload */
+.tab-container {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 1.5rem;
+}
+
+.tab-btn {
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--primary-color);
+    background-color: transparent;
+    color: var(--primary-color);
+    cursor: pointer;
+    border-radius: 50px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.tab-btn.active {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.registration-form {
+    display: none;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.registration-form.active {
+    display: flex;
+}
+
+#photo-preview-container img {
+    max-width: 100px;
+    height: auto;
+    border-radius: 8px;
+    margin-top: 10px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+    .sidebar {
+        width: 100%;
+        height: auto;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        position: static;
+        padding: 1rem;
+    }
+    .sidebar .logo {
+        display: none;
+    }
+    .sidebar nav {
+        flex-direction: row;
+        overflow-x: auto;
+    }
+    .sidebar .nav-item {
+        margin: 0 0.5rem;
+    }
+    .logout-btn {
+        display: none; /* Can be toggle-able for mobile */
+    }
+    .main-content {
+        padding: 1rem;
+    }
+    .card {
+        padding: 1.5rem;
+    }
+}

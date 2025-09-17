@@ -1,0 +1,43 @@
+### **System Overview**
+
+The **Smart Mess Management System** is a tool for a college or school cafeteria. It helps students manage their meals and bills, and it helps managers run the mess more efficiently.
+
+---
+
+### **User Logins**
+
+* **Students:**
+    * **IDs:** S101, S102
+    * **Password:** 123
+
+* **Manager:**
+    * **ID:** MGR001
+    * **Password:** admin
+
+When a student first logs in, the menu will be empty. The manager must log in first to add all the food items and photos.
+
+---
+
+### **For Students**
+
+* **Daily Menu:** You can see what's for a meal and book the meals you want. You can also skip a meal if you're not going to eat it, which helps save food.
+
+* **Green Points:** You get "green points" for skipping meals. The system shows you how much food, CO₂, and water you saved by not wasting food.
+
+* **Billing:** Your bill is updated right away based on the meals you book. You can see a summary of your bill and even download a copy.
+
+* **Feedback:** There's a form where you can give feedback on the food, cleanliness, or service.
+
+---
+
+### **For Managers**
+
+* **Menu Control:** You can add and change the weekly menu. For each meal, you can set the day, meal type, name, category (Veg or Non-Veg), and add a photo.
+
+* **Reports:** The system shows you a report on what meals are booked most often and compares food waste to bookings. You can also see live numbers for meals booked, skipped, and any unpaid bills.
+
+* **Food Prediction:** The system uses past data to predict how much food you'll need for the next day's meals.
+
+* **Feedback Analysis:** Student feedback is automatically analyzed and shown on a chart as positive, neutral, or negative. You can also see the most recent comments.
+
+* **Student Check-In:** You can use a mock QR scanner to check students in for a meal by entering their student ID.

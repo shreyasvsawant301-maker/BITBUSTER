@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Mess Management</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+
+    <div id="landing-page" class="page active">
+        <div class="card landing-card">
+            <h1>Smart Mess, Zero Waste 🥦♻️</h1>
+            <p>Simplifying mess management for a sustainable future.</p>
+            <div class="login-options">
+                <button onclick="showPage('student-login')" class="btn primary-btn">Student Login</button>
+                <button onclick="showPage('manager-login')" class="btn secondary-btn">Manager Login</button>
+            </div>
+            <div class="register-options">
+                <button onclick="showPage('registration-page')" class="btn secondary-btn">Create Account</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="student-login" class="page">
+        <div class="card login-card">
+            <h2>Student Login</h2>
+            <form id="student-login-form">
+                <input type="text" id="student-id" placeholder="Student ID" required>
+                <input type="password" id="student-password" placeholder="Password" required>
+                <button type="submit" class="btn primary-btn">Login</button>
+            </form>
+            <p class="back-link" onclick="showPage('landing-page')">← Back</p>
+        </div>
+    </div>
+
+    <div id="manager-login" class="page">
+        <div class="card login-card">
+            <h2>Manager Login</h2>
+            <form id="manager-login-form">
+                <input type="text" id="manager-id" placeholder="Manager ID" required>
+                <input type="password" id="manager-password" placeholder="Password" required>
+                <button type="submit" class="btn primary-btn">Login</button>
+            </form>
+            <p class="back-link" onclick="showPage('landing-page')">← Back</p>
+        </div>
+    </div>
+
+    <div id="registration-page" class="page">
+        <div class="card login-card">
+            <h2>Create Account</h2>
+            <div class="tab-container">
+                <button class="tab-btn active" onclick="showRegistrationForm('student')">Student</button>
+                <button class="tab-btn" onclick="showRegistrationForm('manager')">Manager</button>
+            </div>
+            <form id="student-registration-form" class="registration-form active">
+                <input type="text" id="reg-student-id" placeholder="Student ID" required>
+                <input type="text" id="reg-student-name" placeholder="Full Name" required>
+                <input type="email" id="reg-student-email" placeholder="Email Address" required>
+                <input type="password" id="reg-student-password" placeholder="Password" required>
+                <input type="password" id="reg-student-password-confirm" placeholder="Confirm Password" required>
+                <input type="text" id="reg-student-room" placeholder="Hostel Room Number (Optional)">
+                <button type="submit" class="btn primary-btn">Register Student</button>
+            </form>
+            <form id="manager-registration-form" class="registration-form">
+                <input type="text" id="reg-manager-id" placeholder="Manager ID" required>
+                <input type="text" id="reg-manager-name" placeholder="Full Name" required>
+                <input type="password" id="reg-manager-password" placeholder="Password" required>
+                <input type="password" id="reg-manager-password-confirm" placeholder="Confirm Password" required>
+                <input type="text" id="reg-manager-token" placeholder="Registration Token" required>
+                <button type="submit" class="btn primary-btn">Register Manager</button>
+            </form>
+            <p id="registration-status" class="alert"></p>
+            <p class="back-link" onclick="showPage('landing-page')">← Back</p>
+        </div>
+    </div>
+    
+    <div id="student-dashboard" class="page dashboard">
+        <div class="sidebar">
+            <h2 class="logo">Smart Mess</h2>
+            <nav>
+                <a href="#menu-section" class="nav-item active" data-target="menu-section"><i class="material-icons">restaurant_menu</i> Menu</a>
+                <a href="#bill-section" class="nav-item" data-target="bill-section"><i class="material-icons">receipt_long</i> Billing</a>
+                <a href="#feedback-section" class="nav-item" data-target="feedback-section"><i class="material-icons">feedback</i> Feedback</a>
+                <a href="#gamification-section" class="nav-item" data-target="gamification-section"><i class="material-icons">emoji_events</i> Gamification</a>
+            </nav>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+        <div class="main-content">
+            <header>
+                <h1 id="student-welcome-msg"></h1>
+            </header>
+            
+            <section id="menu-section" class="content-section active">
+                <h2>Today's Menu</h2>
+                <p id="bill-info">Your Bill: $<span id="current-bill">0.00</span></p>
+                <div id="menu-container" class="card-grid"></div>
+            </section>
+            
+            <section id="bill-section" class="content-section">
+                <h2>My Billing & Payments</h2>
+                <div class="card">
+                    <h3>Monthly Bill Summary</h3>
+                    <p>Total Meals: <span id="total-meals">0</span></p>
+                    <p>Total Cost: $<span id="total-cost">0.00</span></p>
+                    <button class="btn primary-btn" onclick="downloadBill()">Download Bill (PDF)</button>
+                </div>
+                <div class="card">
+                    <h3>Payment History</h3>
+                    <ul id="payment-history-list"></ul>
+                </div>
+            </section>
+
+            <section id="feedback-section" class="content-section">
+                <h2>Submit Feedback</h2>
+                <div class="card">
+                    <form id="feedback-form">
+                        <textarea id="feedback-text" placeholder="Share your feedback on food, hygiene, or service..." required></textarea>
+                        <button type="submit" class="btn primary-btn">Submit Feedback</button>
+                    </form>
+                    <div id="feedback-status" class="feedback-status"></div>
+                </div>
+            </section>
+
+            <section id="gamification-section" class="content-section">
+                <h2>Gamification 🎮</h2>
+                <div class="card">
+                    <h3>Your Green Points: <span id="green-points">0</span> 🌱</h3>
+                    <p>Earn points for skipping meals responsibly, helping us reduce food waste.</p>
+                </div>
+                <div class="card">
+                    <h3>Impact Dashboard</h3>
+                    <p>This month, your responsible skipping saved: <br>
+                    Food Waste: <span id="food-saved">0</span> kg <br>
+                    CO₂ Emissions: <span id="co2-reduced">0</span> kg <br>
+                    Water Saved: <span id="water-saved">0</span> L</p>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <div id="manager-dashboard" class="page dashboard">
+        <div class="sidebar">
+            <h2 class="logo">Manager Panel</h2>
+            <nav>
+                <a href="#manage-menu-section" class="nav-item active" data-target="manage-menu-section"><i class="material-icons">edit</i> Manage Menu</a>
+                <a href="#today-menu-section" class="nav-item" data-target="today-menu-section"><i class="material-icons">restaurant</i> Today's Menu</a>
+                <a href="#reports-section" class="nav-item" data-target="reports-section"><i class="material-icons">bar_chart</i> Reports</a>
+                <a href="#qr-checkin-section" class="nav-item" data-target="qr-checkin-section"><i class="material-icons">qr_code_scanner</i> QR Check-In</a>
+                <a href="#feedback-analyzer-section" class="nav-item" data-target="feedback-analyzer-section"><i class="material-icons">sentiment_satisfied_alt</i> Feedback Analyzer</a>
+            </nav>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+        <div class="main-content">
+            <header>
+                <h1 id="manager-welcome-msg"></h1>
+            </header>
+
+            <section id="manage-menu-section" class="content-section active">
+                <h2>Manage Weekly Menu</h2>
+                <div class="card">
+                    <form id="menu-form">
+                        <label for="menu-day">Day:</label>
+                        <select id="menu-day">
+                            <option value="Monday">Monday</option>
+                            <option value="Tuesday">Tuesday</option>
+                            <option value="Wednesday">Wednesday</option>
+                            <option value="Thursday">Thursday</option>
+                            <option value="Friday">Friday</option>
+                            <option value="Saturday">Saturday</option>
+                            <option value="Sunday">Sunday</option>
+                        </select>
+                        <label for="meal-type">Meal Type:</label>
+                        <select id="meal-type">
+                            <option value="Breakfast">Breakfast</option>
+                            <option value="Lunch">Lunch</option>
+                            <option value="Dinner">Dinner</option>
+                        </select>
+                        <input type="text" id="meal-name" placeholder="Meal Name (e.g., Idli & Sambar)" required>
+                        <label for="meal-photo-upload">Upload Photo:</label>
+                        <input type="file" id="meal-photo-upload" accept="image/*">
+                        <div id="photo-preview-container"></div>
+                        <label>
+                            <input type="radio" name="meal-category" value="Veg" checked> Veg
+                        </label>
+                        <label>
+                            <input type="radio" name="meal-category" value="Non-Veg"> Non-Veg
+                        </label>
+                        <button type="submit" class="btn primary-btn">Update Menu</button>
+                    </form>
+                </div>
+                <h3>Weekly Menu Preview</h3>
+                <div id="menu-preview-container" class="card-grid"></div>
+            </section>
+
+            <section id="today-menu-section" class="content-section">
+                <h2>Today's Menu Live View</h2>
+                <div id="today-menu-live-container" class="card-grid"></div>
+            </section>
+
+            <section id="reports-section" class="content-section">
+                <h2>Reports & Analytics</h2>
+                <div class="card-grid">
+                    <div class="card report-card">
+                        <h3>Meal Booking Trends</h3>
+                        <canvas id="bookingChart"></canvas>
+                    </div>
+                    <div class="card report-card">
+                        <h3>Wastage vs. Bookings</h3>
+                        <canvas id="wastageChart"></canvas>
+                    </div>
+                    <div class="card report-card">
+                        <h3>Live Meal Stats</h3>
+                        <p>Total Booked Today: <span id="total-booked">0</span></p>
+                        <p>Total Skipped Today: <span id="total-skipped">0</span></p>
+                        <p>Total Unpaid Bills: $<span id="total-unpaid">0.00</span></p>
+                    </div>
+                    <div class="card report-card">
+                        <h3>AI-Powered Meal Prediction</h3>
+                        <p id="prediction-msg">Loading prediction...</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="qr-checkin-section" class="content-section">
+                <h2>QR Code Check-In</h2>
+                <div class="card">
+                    <p>Simulate a QR scanner by entering a Student ID below to mark attendance.</p>
+                    <input type="text" id="qr-input" placeholder="Enter Student ID (e.g., S101)">
+                    <button class="btn primary-btn" onclick="checkInQR()">Check In</button>
+                    <div id="qr-status" class="qr-status"></div>
+                </div>
+            </section>
+
+            <section id="feedback-analyzer-section" class="content-section">
+                <h2>Feedback Sentiment Analyzer</h2>
+                <div class="card">
+                    <canvas id="sentimentChart"></canvas>
+                    <h3>Recent Feedback</h3>
+                    <div id="feedback-list"></div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
